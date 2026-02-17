@@ -1,0 +1,42 @@
+plugins {
+    id 'application'
+    id 'java'
+}
+
+group = 'lab'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    langchain4jVersion = '1.11.0'
+    junitVersion = '5.10.2'
+}
+
+dependencies {
+    implementation "dev.langchain4j:langchain4j:${langchain4jVersion}"
+    implementation "dev.langchain4j:langchain4j-open-ai:${langchain4jVersion}" // OpenAI integration :contentReference[oaicite:2]{index=2}
+
+    // Optional: nicer console logging
+    runtimeOnly "org.slf4j:slf4j-simple:2.0.12"
+
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'lab.TravelPlannerApp'
+}
+
+
+
+test {
+    useJUnitPlatform()
+}
